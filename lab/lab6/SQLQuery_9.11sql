@@ -1,0 +1,152 @@
+--99 
+CREATE TABLE WEE (
+WypozyczenieId INT, 
+KsiazkaId INT,
+TytulKsiazki VARCHAR(100), 
+AutorKsiazki VARCHAR(100),
+ISBN INT, 
+CzytelnikId INT, 
+ImieNazwiskoCzytelnika VARCHAR(100),
+DataRejestracjiCzytelnika DATE,
+DataWypozyczenia DATE,
+DataZwrotu DATE,
+RzeczywistaDataZwrotu DATE
+);
+GO
+--100
+DROP TABLE  IF EXISTS WEE 
+CREATE TABLE WEE (
+WypozyczenieId INT PRIMARY KEY, 
+KsiazkaId INT,
+TytulKsiazki VARCHAR(100), 
+AutorKsiazki VARCHAR(100),
+ISBN INT, 
+CzytelnikId INT, 
+ImieNazwiskoCzytelnika VARCHAR(100),
+DataRejestracjiCzytelnika DATE,
+DataWypozyczenia DATE,
+DataZwrotu DATE,
+RzeczywistaDataZwrotu DATE
+); 
+go
+--101 
+DROP TABLE  IF EXISTS WEE 
+CREATE TABLE WEE (
+WypozyczenieId INT PRIMARY KEY, 
+KsiazkaId INT NOT NULL,
+TytulKsiazki VARCHAR(100) NOT NULL, 
+AutorKsiazki VARCHAR(100) NOT NULL,
+ISBN INT NULL, 
+CzytelnikId INT NOT NULL, 
+ImieNazwiskoCzytelnika VARCHAR(100) NOT NULL,
+DataRejestracjiCzytelnika DATE NOT NULL,
+DataWypozyczenia DATE NOT NULL,
+DataZwrotu DATE NOT NULL,
+RzeczywistaDataZwrotu DATE NOT NULL,
+MiejscowoscCzytelnika VARCHAR(100) NOT NULL,
+);  
+
+--102
+DROP TABLE  IF EXISTS WEE3
+CREATE TABLE WEE3 (
+WypozyczenieId INT IDENTITY(1,1) PRIMARY KEY, 
+KsiazkaId INT NOT NULL,
+TytulKsiazki VARCHAR(100) NOT NULL, 
+AutorKsiazki VARCHAR(100) NOT NULL,
+ISBN INT NULL, 
+CzytelnikId INT NOT NULL, 
+ImieNazwiskoCzytelnika VARCHAR(100) NOT NULL,
+DataRejestracjiCzytelnika DATE NOT NULL,
+DataWypozyczenia DATE NOT NULL,
+DataZwrotu DATE NOT NULL,
+RzeczywistaDataZwrotu DATE NOT NULL,
+MiejscowoscCzytelnika VARCHAR(100) NOT NULL,
+);  
+
+--103
+DROP TABLE  IF EXISTS WEE 
+CREATE TABLE WEE (
+WypozyczenieId INT IDENTITY(1,1) PRIMARY KEY, 
+KsiazkaId INT NOT NULL,
+TytulKsiazki VARCHAR(100) NOT NULL, 
+AutorKsiazki VARCHAR(100) NOT NULL,
+ISBN INT NULL, 
+CzytelnikId INT NOT NULL, 
+ImieNazwiskoCzytelnika VARCHAR(100) NOT NULL,
+DataRejestracjiCzytelnika DATE NOT NULL,
+DataWypozyczenia DATETIME NOT NULL DEFAULT GETDATE(),
+DataZwrotu DATE NOT NULL,
+RzeczywistaDataZwrotu DATE NOT NULL,
+MiejscowoscCzytelnika VARCHAR(100) NOT NULL,
+);  
+
+--104
+ALTER TABLE  WEE 
+ADD CzytelnikAdres VARCHAR(100); 
+
+--105
+ALTER TABLE  WEE 
+ADD CzytelnikCzyAktywny BIT NULL DEFAULT 1;
+--106 
+ALTER TABLE  WEE 
+ADD LiczbDni AS DATEDIFF (DAY, DataWypozyczenia, RzeczywistaDataZwrotu);  
+--107 
+ 
+DROP TABLE  IF EXISTS WEE2 
+CREATE TABLE WEE2 (
+WypozyczenieId INT IDENTITY(1,1) PRIMARY KEY, 
+CzytelnikId INT NOT NULL, 
+DataWypozyczenia DATETIME NOT NULL DEFAULT GETDATE(),
+DataZwrotu DATE NOT NULL,
+RzeczywistaDataZwrotu DATE NOT NULL,
+MiejscowoscCzytelnika VARCHAR(100) NOT NULL,
+)
+CREATE TABLE WERE ( 
+CZYTELNIKID INT IDENTITY(1,1) PRIMARY KEY,
+IMIENAZWISKOCZYTELNIKA VARCHAR(100) NOT NULL,
+DataRejestracjiCzytelnika DATETIME NULL,
+) 
+--108
+DROP TABLE  IF EXISTS WEE1 
+CREATE TABLE WEE1 (
+WypozyczenieId INT IDENTITY(1,1) PRIMARY KEY,
+KsiazkaId INT NOT NULL, 
+CzytelnikId INT NOT NULL, 
+DataWypozyczenia DATETIME NOT NULL DEFAULT GETDATE(),
+DataZwrotu DATE NOT NULL,
+RzeczywistaDataZwrotu DATE NOT NULL,
+MiejscowoscCzytelnika VARCHAR(100) NOT NULL,
+)
+CREATE TABLE WERE1 (
+CZYTELNIKID INT IDENTITY(1,1) PRIMARY KEY,
+TYTULKSIAZKI VARCHAR(100) NOT NULL,
+AUTORKSIAZKI VARCHAR(100) NOT NULL,
+ISBN INT NOT NULL)
+
+CREATE TABLE WERE2 ( 
+CZYTELNIKID INT IDENTITY(1,1) PRIMARY KEY,
+IMIENAZWISKOCZYTELNIKA VARCHAR(100) NOT NULL,
+DataRejestracjiCzytelnika DATETIME NULL,
+) 
+--109
+
+DROP TABLE IF EXISTS WERETE 
+CREATE TABLE WERETE (
+CZYTELNIKID INT IDENTITY(1,1) PRIMARY KEY,
+TYTULKSIAZKI VARCHAR(100) NOT NULL,
+AUTORKSIAZKI VARCHAR(100) NOT NULL,
+ISBN INT NOT NULL)
+DROP TABLE IF EXISTS WEE;
+go
+CREATE TABLE WEE (
+    WypozyczenieId INT IDENTITY(1,1) PRIMARY KEY,
+    Ksiazka1Id INT NOT NULL,
+    CzytelnikId INT NOT NULL,
+    DataWypozyczenia DATETIME NOT NULL DEFAULT GETDATE(),
+    DataZwrotu DATE NOT NULL,
+    RzeczywistaDataZwrotu DATE NOT NULL,
+    MiejscowoscCzytelnika VARCHAR(100) NOT NULL,
+    FOREIGN KEY (CzytelnikId) REFERENCES WERE(CzytelnikId),
+    FOREIGN KEY (Ksiazka1Id) REFERENCES WEE(Ksiazka1Id)
+);
+go
